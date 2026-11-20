@@ -4,7 +4,7 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    four window;
+    Four window;
     window.show();
     return app.exec();
 }

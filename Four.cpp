@@ -1,4 +1,4 @@
-#include "Four.h"
+﻿#include "Four.h"
 #include <QTimer>
 #include <QUrlQuery>
 #include "Dask.h"
@@ -13,6 +13,11 @@ Four::Four(QWidget* parent)
     intervalleEchantillon = 10000;
 
     ui.setupUi(this);
+
+    // Connexions interface -> slots
+    connect(ui.pushButton, &QPushButton::clicked, this, &Four::OnFourButtonClicked);
+    connect(ui.powerSlider, &QSlider::valueChanged, this, &Four::SetPower);
+    connect(ui.consigneSlider, &QSlider::valueChanged, this, &Four::SetConsigne);
 
     graphScene = new QGraphicsScene(this);
     ui.temperatureGraphView->setScene(graphScene);

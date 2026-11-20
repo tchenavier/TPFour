@@ -1,29 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<UI version="4.0" >
+<ui version="4.0">
  <class>fourClass</class>
- <widget class="QMainWindow" name="fourClass" >
-  <property name="objectName" >
-   <string notr="true">fourClass</string>
-  </property>
-  <property name="geometry" >
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>600</width>
-    <height>400</height>
-   </rect>
-  </property>
-  <property name="windowTitle" >
-   <string>four</string>
-  </property>  <widget class="QMenuBar" name="menuBar" />
-  <widget class="QToolBar" name="mainToolBar" />
-  <widget class="QWidget" name="centralWidget" />
-  <widget class="QStatusBar" name="statusBar" />
+ <widget class="QMainWindow" name="fourClass">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>700</width><height>840</height></rect></property>
+  <property name="windowTitle"><string>Four</string></property>
+  <widget class="QWidget" name="centralWidget">
+   <widget class="QLabel" name="tempLabel">
+    <property name="geometry"><rect><x>20</x><y>20</y><width>100</width><height>22</height></rect></property>
+    <property name="text"><string>Consigne</string></property>
+   </widget>
+   <widget class="QSlider" name="consigneSlider">
+    <property name="geometry"><rect><x>130</x><y>20</y><width>200</width><height>22</height></rect></property>
+    <property name="minimum"><number>20</number></property>
+    <property name="maximum"><number>65</number></property>
+    <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+   </widget>
+   <widget class="QLabel" name="consigneValue">
+    <property name="geometry"><rect><x>340</x><y>20</y><width>70</width><height>22</height></rect></property>
+    <property name="text"><string>20.C</string></property>
+   </widget>
+   <widget class="QLabel" name="powerLabel">
+    <property name="geometry"><rect><x>20</x><y>55</y><width>100</width><height>22</height></rect></property>
+    <property name="text"><string>Puissance</string></property>
+   </widget>
+   <widget class="QSlider" name="powerSlider">
+    <property name="geometry"><rect><x>130</x><y>55</y><width>200</width><height>22</height></rect></property>
+    <property name="maximum"><number>100</number></property>
+    <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+   </widget>
+   <widget class="QLabel" name="powerValue">
+    <property name="geometry"><rect><x>340</x><y>55</y><width>70</width><height>22</height></rect></property>
+    <property name="text"><string>0%</string></property>
+   </widget>
+   <widget class="QPushButton" name="pushButton">
+    <property name="geometry"><rect><x>450</x><y>20</y><width>140</width><height>57</height></rect></property>
+    <property name="text"><string>Chauffer</string></property>
+   </widget>
+   <widget class="QGroupBox" name="statsBox">
+    <property name="geometry"><rect><x>20</x><y>95</y><width>660</width><height>95</height></rect></property>
+    <property name="title"><string>Statistiques</string></property>
+    <widget class="QLabel" name="powerStatLabel">
+     <property name="geometry"><rect><x>10</x><y>20</y><width>400</width><height>20</height></rect></property>
+     <property name="text"><string>Puissance: 0%</string></property>
+    </widget>
+    <widget class="QLabel" name="consigneStatLabel">
+     <property name="geometry"><rect><x>10</x><y>42</y><width>400</width><height>20</height></rect></property>
+     <property name="text"><string>Consigne: 20.C</string></property>
+    </widget>
+    <widget class="QLabel" name="tempStatLabel">
+     <property name="geometry"><rect><x>10</x><y>64</y><width>400</width><height>20</height></rect></property>
+     <property name="text"><string>Temperature actuelle: --</string></property>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="cardLogLabel">
+    <property name="geometry"><rect><x>20</x><y>200</y><width>320</width><height>20</height></rect></property>
+    <property name="text"><string>Journal de la carte</string></property>
+   </widget>
+   <widget class="QListWidget" name="cardLogBox">
+    <property name="geometry"><rect><x>20</x><y>222</y><width>320</width><height>170</height></rect></property>
+   </widget>
+   <widget class="QLabel" name="graphicLabel">
+    <property name="geometry"><rect><x>360</x><y>200</y><width>320</width><height>20</height></rect></property>
+    <property name="text"><string>Mesures de temperature</string></property>
+   </widget>
+   <widget class="QListWidget" name="graphicBox">
+    <property name="geometry"><rect><x>360</x><y>222</y><width>320</width><height>170</height></rect></property>
+   </widget>
+   <widget class="QGraphicsView" name="temperatureGraphView">
+    <property name="geometry"><rect><x>20</x><y>405</y><width>660</width><height>400</height></rect></property>
+   </widget>
+  </widget>
  </widget>
- <layoutDefault spacing="6" margin="11" />
- <pixmapfunction></pixmapfunction>
+ <layoutdefault spacing="6" margin="11"/>
  <resources>
-   <include location="four.qrc"/>
+  <include location="four.qrc"/>
  </resources>
  <connections/>
-</UI>
+</ui>

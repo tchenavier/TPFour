@@ -1,7 +1,19 @@
 #pragma once
-
 #include <QtWidgets/QMainWindow>
+#include <QTimer>
+#include <QGraphicsScene>
+#include <QGraphicsTextItem>
+#include <QPainter>
+#include <vector>
 #include "ui_Four.h"
+
+// Dask64.h doit etre inclus APRES Qt : il definit une macro NoError
+// qui casse les en-tetes Qt (qstringconverter_base.h).
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include "Dask64.h"
+#undef NoError
 
 class Four : public QMainWindow
 {
@@ -18,7 +30,7 @@ public:
     ~Four();
 
 private:
-    Ui::FourClass ui;
+    Ui::fourClass ui;
 
     I16 cardId;
 
