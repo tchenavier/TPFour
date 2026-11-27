@@ -22,9 +22,9 @@ class Four : public QMainWindow
 public:
     Four(QWidget *parent = nullptr);
 
-    void InitializeCard();
-    void ReadTension();
-    void ReadTemperature();
+    void InitializeCard();   // initialisation de la carte PCI-9111DG et la configure
+    void ReadTension();     // Lit la tension brute sur la voie 0
+    void ReadTemperature();// Lit la tension, la convertit en °C et régule
     void UpdateGraph(double temperature);
 
     ~Four();
@@ -32,30 +32,31 @@ public:
 private:
     Ui::fourClass ui;
 
-    I16 cardId;
+    I16 cardId; // Identifiant renvoyé par Register_Card
 
-    bool isHeating;
-    double temp;
-    double consigne;
-    int puissance;
-    int intervalleEchantillon;
+    bool isHeating;    // true si le chauffage est en marche
+    double temp;      // Température valeur initiale
+    double consigne; // Température cible en °C
+    int puissance;  // Puissance de chauffe en % (0 à 100)
+    int intervalleEchantillon; // Période entre deux mesures (en millisecondes)
 
     QTimer* sampleTimer;
 
     QGraphicsScene* graphScene;
     std::vector<QPointF> dataPoints;
-    double timeElapsed;
+    double timeElapsed; // Temps écoulé depuis la 1re mesure, en secondes
 
 public slots:
 
-    void OnFourButtonClicked();
+    void OnFourButtonClicked(); // Bouton "Chauffer / Arret"
 
-    void startHeat();
-    void stopHeat();
+    void startHeat(); // Applique la tension de commande et démarre le timer
+    void stopHeat(); // Met la sortie à 0 V et arrête le timer
 
-    void SetPower(int value);
-    void SetConsigne(int value);
+    void SetPower(int value);    // Slider de puissance (en %)
+    void SetConsigne(int value);// Slider de consigne (en °C)
 
-    void UpdateStatutChauffage();
+    void UpdateStatutChauffage();// Appelé par le timer : mesure et régulation
+
 };
 
