@@ -27,7 +27,7 @@ public:
     void ReadTemperature();// Lit la tension, la convertit en °C et régule
     void UpdateGraph(double temperature);
 
-    ~Four();
+    ~Four();  //destructeur
 
 private:
     Ui::fourClass ui;
