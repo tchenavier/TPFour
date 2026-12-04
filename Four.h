@@ -1,3 +1,15 @@
+//*********************************************************************************************
+//* Programme : Four.h                                             Date : 13/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 27/11/2026
+//*Classe : CIEL2
+//* Programmeurs : Thibaud Chenaver                             
+//*                Jules Longa
+//*--------------------------------------------------------------------------------------------
+//* But : Déclaration des fonction et variable de la classe Four
+//* Programmes associés : Adlink et Qt
+//*********************************************************************************************
+
 #pragma once
 #include <QtWidgets/QMainWindow>
 #include <QTimer>
@@ -27,7 +39,7 @@ public:
     void ReadTemperature();// Lit la tension, la convertit en °C et régule
     void UpdateGraph(double temperature);
 
-    ~Four();
+    ~Four();  //destructeur
 
 private:
     Ui::fourClass ui;

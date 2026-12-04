@@ -1,8 +1,24 @@
-﻿#include "Four.h"
+﻿//*********************************************************************************************
+//* Programme : Four.cpp                                             Date : 13/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 27/11/2026
+//*Classe : CIEL2
+//* Programmeurs : Thibaud Chenaver                             
+//*                Jules Longa
+//*--------------------------------------------------------------------------------------------
+//* But : Fais fonctionner le four, mise en route, arret et réglage ainsi que les sécuriter de se dernier.
+//* Programmes associés : Adlink et Qt
+//*********************************************************************************************
+
+#include "Four.h"
 #include <QTimer>
 #include <QUrlQuery>
 #include "Dask.h"
 
+
+//---------------------------------------------------------------------------------------------
+//*  Constructeur de l'objet
+//---------------------------------------------------------------------------------------------
 Four::Four(QWidget* parent)
     : QMainWindow(parent), cardId(-1), timeElapsed(0.0)
 {
@@ -31,6 +47,9 @@ Four::Four(QWidget* parent)
     InitializeCard();
 }
 
+//---------------------------------------------------------------------------------------------
+//*  initialisation de la carte
+//---------------------------------------------------------------------------------------------
 void Four::InitializeCard()
 {
     // Register_Card : initialise la carte PCI-9111DG (n° 0)  
@@ -46,14 +65,17 @@ void Four::InitializeCard()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  Lecture de la tension brut pour le journal
+//---------------------------------------------------------------------------------------------
 void Four::ReadTension()
 {
     if (cardId >= 0) {  // On ne lit que si la carte répond
         double tension;// Reçoit la valeur lue, en volts
          // AI_VReadChannel : conversion A/N logicielle sur la voie 0,
-        // plage +/-10 V (AD_B_10_V). Renvoie < 0 en cas d'erreur.
+        // plage +/-10 V (AD_B_10_V). Renvoie < 0 en cas d'erreur
         if (AI_VReadChannel(cardId, 0, AD_B_10_V, &tension) < 0) {
-            ui.cardLogBox->addItem("Erreur tension");
+            ui.cardLogBox->addItem("Erreur de tension");
         }
         else {
             ui.cardLogBox->addItem("Tension: " + QString::number(tension));
@@ -61,12 +83,15 @@ void Four::ReadTension()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  Lecture de la température
+//---------------------------------------------------------------------------------------------
 void Four::ReadTemperature()
 {
     if (cardId >= 0) {
         double tension;
         if (AI_VReadChannel(cardId, 0, AD_B_10_V, &tension) < 0) { //Lecture de la tension du capteur sur la voie 0
-            ui.cardLogBox->addItem("Erreur temperature");
+            ui.cardLogBox->addItem("Erreur de temperature");
             puissance = 10;
         }
         else {
@@ -86,7 +111,7 @@ void Four::ReadTemperature()
             else if (temperature > consigne) {
                 puissance -= 10; // Si la chaleur est trop élever, la puissance diminue (jamais en dessous de 10 %)
                 if (puissance < 10) puissance = 10;
-                ui.cardLogBox->addItem("Temperature trop elevee : reduction de la puissance.");
+                ui.cardLogBox->addItem("La temperature est trop elevee : reduction de la puissance.");
                 startHeat();
             }
 
@@ -98,6 +123,9 @@ void Four::ReadTemperature()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  Bouton marche arret
+//---------------------------------------------------------------------------------------------
 void Four::OnFourButtonClicked()
 {
     if (!isHeating)
@@ -110,10 +138,13 @@ void Four::OnFourButtonClicked()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  démarage et mise ajour du chauffage
+//---------------------------------------------------------------------------------------------
 void Four::startHeat()
 {
     if (cardId < 0) { // impossible de chauffer si la carte n'est pas initialisée
-        ui.cardLogBox->addItem("Erreur carte non initialisee.");
+        ui.cardLogBox->addItem("Erreur la carte n'es pas initialisee.");
         return;
     }
 
@@ -121,10 +152,10 @@ void Four::startHeat()
    // Exemple : 50 % -> 5.0 V
     double tension = (puissance / 100.0) * 10.0;
 
-    // AO_VWriteChannel : écrit la tension sur la sortie analogique, voie 0.
-   // Renvoie < 0 en cas d'erreur.
+    // AO_VWriteChannel : écrit la tension sur la sortie analogique de la voie 0.
+   // Renvoie une valeur négative en cas d'erreur.
     if (AO_VWriteChannel(cardId, 0, tension) < 0) {
-        ui.cardLogBox->addItem("Erreur demarrage de chauffage.");
+        ui.cardLogBox->addItem("Erreur de demarrage de la chauffage.");
     }
     else {
         ui.cardLogBox->addItem("Chauffage demarre a " + QString::number(tension) + "V");
@@ -134,6 +165,9 @@ void Four::startHeat()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  arret du chaufage
+//---------------------------------------------------------------------------------------------
 void Four::stopHeat()
 {
     if (cardId < 0) {
@@ -141,7 +175,7 @@ void Four::stopHeat()
         return;
     }
 
-    // On met la sortie à 0 V = plus de chauffe
+    // On met la sortie à 0 V il n'y a plus de chauffe
     if (AO_VWriteChannel(cardId, 0, 0.0) < 0) {
         ui.cardLogBox->addItem("Erreur arret de chauffage");
     }
@@ -153,6 +187,11 @@ void Four::stopHeat()
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//*  slider de puissance
+//* Paramètres :
+//* int value de la puissance
+//---------------------------------------------------------------------------------------------
 void Four::SetPower(int value)
 {
     puissance = value; // Nouvelle puissance en %
@@ -165,6 +204,11 @@ void Four::SetPower(int value)
     }
 }
 
+//---------------------------------------------------------------------------------------------
+//* slider de consigne
+//* Paramètres :
+//* int value pour la température
+//---------------------------------------------------------------------------------------------
 void Four::SetConsigne(int value)
 {
     consigne = (double)value; // Nouvelle température cible en °C
@@ -177,12 +221,20 @@ void Four::SetConsigne(int value)
     ui.consigneStatLabel->setText(QString("Consigne: %1.C").arg(consigne));
 }
 
+//---------------------------------------------------------------------------------------------
+//* Slot appeler par le timer (toutes les 10 s quand le four chauffe)
+//---------------------------------------------------------------------------------------------
 void Four::UpdateStatutChauffage()
 {
-    ReadTemperature(); // Mesure + régulation + graphe
+    ReadTemperature(); // Mesure et régulation
     ReadTension();    // Ajoute la tension brute dans le journal
 }
 
+//---------------------------------------------------------------------------------------------
+//* Tracé du graphique
+//* Paramètres :
+//* double temperature de la puissance pour le graphique
+//---------------------------------------------------------------------------------------------
 void Four::UpdateGraph(double temperature)
 {
 
@@ -235,7 +287,10 @@ void Four::UpdateGraph(double temperature)
     timeElapsed += intervalleEchantillon / 1000.0;
 }
 
-Four::~Four()
+//---------------------------------------------------------------------------------------------
+//* Le destructeur et arret du four
+//---------------------------------------------------------------------------------------------
+Four::~Four() //arréte du four
 {
     // Arrête le chauffage si nécessaire pour éviter tout problème lors de la fermeture de l'application
     if (isHeating) {
