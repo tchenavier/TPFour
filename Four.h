@@ -9,8 +9,8 @@
 
 // Dask64.h doit etre inclus APRES Qt : il definit une macro NoError
 // qui casse les en-tetes Qt (qstringconverter_base.h).
-#ifndef NOMINMAX
-#define NOMINMAX
+#ifndef NOMINMAX //vérifie si NOMIMAX est présent lors de la compilation
+#define NOMINMAX //empeche windows.h de crée ces propres macro min et max
 #endif
 #include "Dask64.h"
 #undef NoError
